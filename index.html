@@ -298,14 +298,67 @@
         </div>
 
         <div class="info__inner">
-          <div class="info__map" id="access">
-            <!-- 【差し替え】Googleマップの埋め込みコード（iframe）に差し替えてください。現在は仮の地点です -->
-            <iframe
-              src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%A7%85&output=embed"
-              title="Café Bloomの地図"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen></iframe>
+          <div class="info__map-wrap" id="access">
+            <!-- 地図のイメージ（イラスト）
+                 実際の案件では、この <svg> を Googleマップの埋め込みコード（iframe）に差し替えます -->
+            <div class="info__map">
+              <svg class="map-illust" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="map-title">
+                <title id="map-title">Café Bloom周辺の地図（イメージ）。陽だまり駅から小春野通りを進んだ先、陽だまり公園の近くにあります。</title>
+
+                <!-- 地面 -->
+                <rect width="400" height="400" class="map-illust__ground"/>
+
+                <!-- 川 -->
+                <path class="map-illust__river" d="M -10 330 C 80 300, 150 360, 240 330 S 360 290, 410 310"/>
+
+                <!-- 公園 -->
+                <rect x="24" y="76" width="132" height="76" rx="18" class="map-illust__park"/>
+                <circle cx="58" cy="104" r="10" class="map-illust__tree"/>
+                <circle cx="80" cy="96" r="8" class="map-illust__tree"/>
+                <circle cx="120" cy="128" r="11" class="map-illust__tree"/>
+                <circle cx="136" cy="104" r="7" class="map-illust__tree"/>
+
+                <!-- 街区 -->
+                <rect x="178" y="112" width="44" height="78" rx="6" class="map-illust__block"/>
+                <rect x="262" y="112" width="58" height="78" rx="6" class="map-illust__block"/>
+                <rect x="340" y="112" width="70" height="78" rx="6" class="map-illust__block"/>
+                <rect x="24" y="232" width="132" height="56" rx="6" class="map-illust__block"/>
+                <rect x="178" y="232" width="44" height="56" rx="6" class="map-illust__block"/>
+                <rect x="262" y="232" width="148" height="56" rx="6" class="map-illust__block"/>
+
+                <!-- 線路 -->
+                <line x1="-10" y1="62" x2="410" y2="62" class="map-illust__rail"/>
+                <line x1="-10" y1="62" x2="410" y2="62" class="map-illust__rail-dash"/>
+
+                <!-- 道路 -->
+                <line x1="-10" y1="210" x2="410" y2="210" class="map-illust__road map-illust__road--main"/>
+                <line x1="242" y1="72" x2="242" y2="410" class="map-illust__road"/>
+                <line x1="167" y1="72" x2="167" y2="300" class="map-illust__road map-illust__road--sub"/>
+                <line x1="330" y1="200" x2="330" y2="300" class="map-illust__road map-illust__road--sub"/>
+                <line x1="160" y1="100" x2="410" y2="100" class="map-illust__road map-illust__road--sub"/>
+
+                <!-- 駅 -->
+                <rect x="276" y="51" width="76" height="22" rx="11" class="map-illust__station"/>
+                <text x="314" y="66" text-anchor="middle" class="map-illust__label map-illust__label--station">陽だまり駅</text>
+
+                <!-- 地名 -->
+                <text x="90" y="170" text-anchor="middle" class="map-illust__label">陽だまり公園</text>
+                <text x="100" y="204" text-anchor="middle" class="map-illust__label map-illust__label--road">小春野通り</text>
+
+                <!-- お店のピン（お花） -->
+                <g class="map-illust__pin" transform="translate(262 186)">
+                  <circle r="22" class="map-illust__pin-pulse"/>
+                  <path d="M 0 18 C -6 8, -16 2, -16 -8 A 16 16 0 1 1 16 -8 C 16 2, 6 8, 0 18 Z" class="map-illust__pin-body"/>
+                  <g class="map-illust__pin-flower">
+                    <circle cx="0" cy="-14" r="3.6"/><circle cx="5.7" cy="-9.9" r="3.6"/><circle cx="3.5" cy="-3.2" r="3.6"/><circle cx="-3.5" cy="-3.2" r="3.6"/><circle cx="-5.7" cy="-9.9" r="3.6"/>
+                  </g>
+                  <circle cx="0" cy="-8.5" r="2.4" class="map-illust__pin-center"/>
+                </g>
+                <rect x="284" y="156" width="92" height="26" rx="13" class="map-illust__shop-tag"/>
+                <text x="330" y="173" text-anchor="middle" class="map-illust__shop-name">Café Bloom</text>
+              </svg>
+            </div>
+            <p class="info__map-note">※地図はイメージです</p>
           </div>
 
           <div class="info__detail">
@@ -347,6 +400,8 @@
       <li><a href="#menu" class="footer__link">Menu</a></li>
       <li><a href="#info" class="footer__link">Informations</a></li>
     </ul>
+    <!-- 架空の店舗であることの注記 -->
+    <p class="footer__note">※本サイトは模擬案件として制作した架空のカフェのLPです。実在の店舗とは関係ありません。</p>
     <p class="footer__copy"><small>&copy; 2026 Café Bloom All Rights Reserved</small></p>
   </footer>
 

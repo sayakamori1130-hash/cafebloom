@@ -903,11 +903,81 @@ body:not([data-effect="line"]) .scroll-line {
   background-color: var(--color-sub);
 }
 
+/* 実際の案件で Googleマップを埋め込むとき用 */
 .info__map iframe {
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+.info__map-note {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+/* イラスト風の地図 */
+.map-illust {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.map-illust__ground { fill: #f4ece3; }
+.map-illust__park   { fill: #dfe7da; }
+.map-illust__tree   { fill: var(--color-main); opacity: 0.35; }
+.map-illust__block  { fill: var(--color-sub); opacity: 0.6; }
+.map-illust__river  { fill: none; stroke: #dde6e3; stroke-width: 26; stroke-linecap: round; }
+
+.map-illust__road {
+  stroke: var(--color-white);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.map-illust__road--main { stroke-width: 22; }
+.map-illust__road--sub  { stroke-width: 7; }
+
+.map-illust__rail      { stroke: var(--color-text-light); stroke-width: 5; opacity: 0.5; }
+.map-illust__rail-dash { stroke: #f4ece3; stroke-width: 3; stroke-dasharray: 10 10; }
+.map-illust__station   { fill: var(--color-white); stroke: var(--color-text-light); stroke-width: 1; }
+
+.map-illust__label {
+  font-family: var(--font-jp);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  fill: var(--color-text-light);
+}
+
+.map-illust__label--station { font-size: 11px; fill: var(--color-text); }
+.map-illust__label--road    { font-size: 11px; }
+
+/* お店のピン */
+.map-illust__pin-body   { fill: var(--color-accent); }
+.map-illust__pin-flower { fill: var(--color-white); }
+.map-illust__pin-center { fill: var(--color-accent); }
+
+.map-illust__pin-pulse {
+  fill: var(--color-accent);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pin-pulse 2.4s ease-out infinite;
+}
+
+@keyframes pin-pulse {
+  0%   { opacity: 0.35; scale: 0.4; }
+  100% { opacity: 0; scale: 1.6; }
+}
+
+.map-illust__shop-tag { fill: var(--color-white); stroke: var(--color-accent); stroke-width: 1; }
+
+.map-illust__shop-name {
+  font-family: var(--font-en);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  fill: var(--color-text);
 }
 
 .info__detail {
@@ -1033,8 +1103,16 @@ body:not([data-effect="line"]) .scroll-line {
   border-color: var(--color-accent);
 }
 
-.footer__copy {
+/* 架空の店舗であることの注記 */
+.footer__note {
   margin-top: 40px;
+  font-size: 0.6875rem;
+  line-height: 1.7;
+  color: var(--color-text-light);
+}
+
+.footer__copy {
+  margin-top: 12px;
   font-size: 0.75rem;
 }
 
