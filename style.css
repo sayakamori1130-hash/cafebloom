@@ -665,7 +665,7 @@ body:not([data-effect="line"]) .scroll-line {
   letter-spacing: 0.08em;
   white-space: nowrap;
   color: var(--color-main);
-  transition: color 0.3s ease, font-size 0.3s ease;
+  transition: color 0.3s ease; /* 大きさは切り替え時に動かさない */
 }
 
 /* 選択中のタブの下線 */
@@ -1262,8 +1262,14 @@ body:not([data-effect="line"]) .scroll-line {
     gap: 16px;
   }
 
+  /* 選択していないタブ */
   .menu__tab {
-    font-size: 1rem;
+    font-size: 0.875rem;
+  }
+
+  /* 選択中のタブ */
+  .menu__tab.is-active {
+    font-size: 1.0625rem;
   }
 
   .menu__panel:not([hidden]) {
