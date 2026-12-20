@@ -3,8 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Café Bloom｜子連れでふらっと立ち寄れるナチュラルカフェ</title>
-  <meta name="description" content="Café Bloomは、ベビーカーOK・半個室・キッズメニューのある子連れ歓迎のカフェです。忙しい毎日に、ほっとひと息つける場所。">
+  <title>Café Bloom｜子連れOK陽だまり町のナチュラルカフェ</title>
+  <meta name="description" content="Café Bloomは、ベビーカーOK・半個室・キッズメニューのある子連れ歓迎のカフェです。忙しい毎日に、ほっとひと息つける場所と時間を。※架空のカフェです">
+
+  <!-- ファビコン -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- OGP（SNSでシェアされたときの表示）
+       【差し替え】公開先のURLが変わったら、og:url と og:image の2か所を変更 -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cafebloom-five.vercel.app/">
+  <meta property="og:title" content="Café Bloom｜子連れOK陽だまり町のナチュラルカフェ">
+  <meta property="og:description" content="Café Bloomは、ベビーカーOK・半個室・キッズメニューのある子連れ歓迎のカフェです。忙しい毎日に、ほっとひと息つける場所と時間を。※架空のカフェです">
+  <meta property="og:image" content="https://cafebloom-five.vercel.app/images/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Café Bloom">
+  <meta property="og:locale" content="ja_JP">
+
+  <!-- X（旧Twitter）で大きな画像付きで表示する -->
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Google Fonts：Marcellus（英字）/ Zen Maru Gothic（日本語） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,11 +112,8 @@
               <circle class="section-flower__center" cx="100" cy="100" r="22"/>
             </svg>
           </div>
-          <p class="feature__text">
-            忙しい毎日の中で、ほっとひと息つける場所。<br>
-            子どもと一緒にふらっと立ち寄れば、<br class="sp-only">ママの笑顔がみんなの笑顔に広がっていく。<br>
-            Café Bloomは、そんなあたたかい時間をお届けします。
-          </p>
+          <!-- スマホは自然に折り返し、PCは文ごとに改行（pc-only） -->
+          <p class="feature__text">忙しい毎日の中で、ほっとひと息つける場所。<br class="pc-only">子どもと一緒にふらっと立ち寄れば、ママの笑顔がみんなの笑顔に広がっていく。<br class="pc-only">Café Bloomは、そんなあたたかい時間をお届けします。</p>
         </div>
 
         <!-- お花の形の写真枠（●5つ）。枠がゆっくり回転します -->
@@ -253,7 +270,7 @@
             </details>
             <details class="faq__item">
               <summary class="faq__q">キッズスペースはありますか？</summary>
-              <div class="faq__a"><p>店内奥に、靴を脱いで遊べるスペースがあります。</p></div>
+              <div class="faq__a"><p>店内奥に、靴を脱いで遊べるスペースがございます。</p></div>
             </details>
             <details class="faq__item">
               <summary class="faq__q">授乳室やおむつ替えのスペースはありますか？</summary>

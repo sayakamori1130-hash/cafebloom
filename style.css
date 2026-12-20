@@ -93,6 +93,11 @@ button {
   display: inline;
 }
 
+/* PCのときだけ改行 */
+.pc-only {
+  display: none;
+}
+
 /* =========================================
    共通レイアウト
    ========================================= */
@@ -382,7 +387,7 @@ body:not([data-effect="line"]) .scroll-line {
   position: relative;
   display: inline-block;
   padding: 6px 0 2px; /* タップしやすいように上下に余白 */
-  font-size: 0.625rem;
+  font-size: 0.875rem;
   letter-spacing: 0.05em;
 }
 
@@ -554,7 +559,7 @@ body:not([data-effect="line"]) .scroll-line {
 
 .feature__text {
   margin-top: 20px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 2.3;
   letter-spacing: 0.08em;
 }
@@ -647,12 +652,9 @@ body:not([data-effect="line"]) .scroll-line {
 .menu__tabs {
   display: flex;
   justify-content: center;
-  gap: 8px;
-  margin-top: 24px;
-}
-
-.menu__tabs {
   align-items: baseline;
+  gap: 8px;
+  margin-top: 16px; /* FAQと合わせる */
 }
 
 /* 選択していないタブ：小さめ・メインカラー */
@@ -893,7 +895,7 @@ body:not([data-effect="line"]) .scroll-line {
    店舗情報・予約
    ========================================= */
 .info__inner {
-  margin-top: 24px;
+  margin-top: 16px; /* FAQと合わせる */
 }
 
 .info__map {
@@ -1138,6 +1140,10 @@ body:not([data-effect="line"]) .scroll-line {
     display: none;
   }
 
+  .pc-only {
+    display: inline;
+  }
+
   .section-title {
     font-size: 2.75rem;
   }
@@ -1163,10 +1169,6 @@ body:not([data-effect="line"]) .scroll-line {
 
   .hero__nav-group {
     gap: 32px;
-  }
-
-  .hero__nav-link {
-    font-size: 0.875rem;
   }
 
   .hero__copy {
@@ -1201,14 +1203,14 @@ body:not([data-effect="line"]) .scroll-line {
     right: 40px;
   }
 
-  /* コンセプト・特長：文章は左、お花は横に3つ */
+  /* コンセプト（見出し・説明文） */
   .feature__title {
-    font-size: 2rem;
+    font-size: 2.5rem;
   }
 
+  /* 特長の説明文（.feature__desc）と同じ大きさ */
   .feature__text {
-    margin-top: 32px;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   /* 特長：写真を大きく、横に説明（3つ目は写真が右） */
@@ -1258,7 +1260,6 @@ body:not([data-effect="line"]) .scroll-line {
   .menu__tabs {
     justify-content: flex-start;
     gap: 16px;
-    margin-top: 32px;
   }
 
   .menu__tab {
@@ -1312,7 +1313,6 @@ body:not([data-effect="line"]) .scroll-line {
     grid-template-columns: 1.2fr 1fr;
     gap: 64px;
     align-items: center;
-    margin-top: 32px;
   }
 
   .info__map {
