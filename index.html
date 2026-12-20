@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Bloom｜子連れでふらっと立ち寄れるナチュラルカフェ</title>
+  <meta name="description" content="Café Bloomは、ベビーカーOK・半個室・キッズメニューのある子連れ歓迎のカフェです。忙しい毎日に、ほっとひと息つける場所。">
+
+  <!-- Google Fonts：Marcellus（英字）/ Zen Maru Gothic（日本語） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Maru+Gothic:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<!--
+  スクロールの演出の切り替え
+  data-effect="line"   … 案1：スクロールで描かれる曲線
+  data-effect="petals" … 案2＋3：舞う花びら＋背景のお花
+-->
+<body data-effect="petals">
+
+  <!-- 舞う花びら（中身は script.js で作成） -->
+  <div class="petals" aria-hidden="true"></div>
+
+  <!-- =========================================
+       ファーストビュー
+       ========================================= -->
+  <header class="hero" id="top">
+    <div class="hero__bg">
+      <!-- 【差し替え】ファーストビューの写真（推奨：横長・明るめの店内写真） -->
+      <img src="images/hero-mother-child.jpg" alt="カフェで笑い合うママと子ども">
+    </div>
+
+    <!-- ナビゲーション（スクロールしても常に上部に表示） -->
+    <nav class="hero__nav" aria-label="メインメニュー">
+      <ul class="hero__nav-group">
+        <li><a href="#menu" class="hero__nav-link">Menu</a></li>
+        <li><a href="#info" class="hero__nav-link">Informations</a></li>
+        <li><a href="#reserve" class="hero__nav-link">Reserve</a></li>
+      </ul>
+    </nav>
+
+    <!-- ロゴ・キャッチコピー -->
+    <div class="hero__copy">
+      <p class="hero__logo">Café Bloom</p>
+      <h1 class="hero__title">
+        <span class="hero__title-en">Where smiles<br>bloom daily.</span>
+        <span class="hero__title-jp">笑顔が咲く場所</span>
+      </h1>
+    </div>
+
+    <!-- 左右の小さなお花 -->
+    <svg class="hero__stamp hero__stamp--left" viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="10" fill="currentColor"/>
+      <g fill="#fbf7f2">
+        <circle cx="10" cy="5.6" r="2.2"/><circle cx="14.2" cy="8.6" r="2.2"/><circle cx="12.6" cy="13.5" r="2.2"/><circle cx="7.4" cy="13.5" r="2.2"/><circle cx="5.8" cy="8.6" r="2.2"/>
+      </g>
+    </svg>
+    <svg class="hero__stamp hero__stamp--right" viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="10" fill="currentColor"/>
+      <g fill="#fbf7f2">
+        <circle cx="10" cy="5.6" r="2.2"/><circle cx="14.2" cy="8.6" r="2.2"/><circle cx="12.6" cy="13.5" r="2.2"/><circle cx="7.4" cy="13.5" r="2.2"/><circle cx="5.8" cy="8.6" r="2.2"/>
+      </g>
+    </svg>
+
+    <!-- スクロール誘導 -->
+    <a href="#feature" class="hero__scroll">
+      <span class="hero__scroll-en">SCROLL</span>
+      <span class="hero__scroll-line" aria-hidden="true"></span>
+    </a>
+  </header>
+
+  <main class="main">
+    <!-- スクロールに合わせて描かれる曲線（形は script.js で自動作成） -->
+    <svg class="scroll-line" aria-hidden="true">
+      <path class="scroll-line__path"/>
+    </svg>
+
+    <!-- =========================================
+         コンセプト・お店の特長
+         ========================================= -->
+    <section class="feature section" id="feature">
+      <div class="container">
+        <div class="feature__lead js-reveal">
+          <div class="section-head">
+            <h2 class="feature__title">ママの笑顔が<br class="sp-only">みんなの笑顔に</h2>
+            <svg class="section-flower js-reveal" viewBox="0 0 200 200" aria-hidden="true">
+              <g class="section-flower__petals">
+                <circle cx="100" cy="54" r="36"/><circle cx="144" cy="86" r="36"/><circle cx="127" cy="138" r="36"/><circle cx="73" cy="138" r="36"/><circle cx="56" cy="86" r="36"/>
+              </g>
+              <circle class="section-flower__center" cx="100" cy="100" r="22"/>
+            </svg>
+          </div>
+          <p class="feature__text">
+            忙しい毎日の中で、ほっとひと息つける場所。<br>
+            子どもと一緒にふらっと立ち寄れば、<br class="sp-only">ママの笑顔がみんなの笑顔に広がっていく。<br>
+            Café Bloomは、そんなあたたかい時間をお届けします。
+          </p>
+        </div>
+
+        <!-- お花の形の写真枠（●5つ）。枠がゆっくり回転します -->
+        <!-- 特長（写真と説明を1つずつ並べる） -->
+        <ul class="feature__list">
+          <li class="feature__item">
+            <div class="feature__photo js-reveal">
+              <div class="flower-photo">
+                <!-- 【差し替え】特長1の写真：ベビーカーOK -->
+                <img src="images/feature-stroller.jpg" alt="ベビーカーを押して入店するママ">
+              </div>
+            </div>
+            <div class="feature__body js-reveal">
+              <!-- 【差し替え】特長1の説明 -->
+              <h3 class="feature__name">ベビーカーOK</h3>
+              <p class="feature__desc">ベビーカーでも楽に入れる広々とした店内。ベビーカーのまま席についても、子ども用の椅子を使っていただいても大丈夫です。</p>
+            </div>
+          </li>
+          <!-- PCでは写真が右・説明が左（feature__item--reverse） -->
+          <li class="feature__item feature__item--reverse">
+            <div class="feature__photo js-reveal">
+              <div class="flower-photo">
+                <!-- 【差し替え】特長3の写真：キッズメニュー -->
+                <img src="images/feature-kids-eating.jpg" alt="おいしそうにごはんを食べる子ども">
+              </div>
+            </div>
+            <div class="feature__body js-reveal">
+              <!-- 【差し替え】特長3の説明 -->
+              <h3 class="feature__name">キッズメニュー</h3>
+              <p class="feature__desc">お子さまも大満足！なキッズメニュー。地元の食材をふんだんに使った身体も喜ぶランチセットです。</p>
+            </div>
+          </li>
+          <li class="feature__item">
+            <div class="feature__photo js-reveal">
+              <div class="flower-photo flower-photo--reverse">
+                <!-- 【差し替え】特長2の写真：半個室 -->
+                <img src="images/feature-semi-private.jpg" alt="仕切りのある落ち着いたソファ席">
+              </div>
+            </div>
+            <div class="feature__body js-reveal">
+              <!-- 【差し替え】特長2の説明 -->
+              <h3 class="feature__name">半個室あり</h3>
+              <p class="feature__desc">4名まで入れる半個室では周りを気にせずゆっくりとお過ごしいただけます。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================
+         メニュー（タブ切り替え）
+         ========================================= -->
+    <section class="menu section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Menu</h2>
+          <svg class="section-flower js-reveal" viewBox="0 0 200 200" aria-hidden="true">
+            <g class="section-flower__petals">
+              <circle cx="100" cy="54" r="36"/><circle cx="144" cy="86" r="36"/><circle cx="127" cy="138" r="36"/><circle cx="73" cy="138" r="36"/><circle cx="56" cy="86" r="36"/>
+            </g>
+            <circle class="section-flower__center" cx="100" cy="100" r="22"/>
+          </svg>
+        </div>
+
+        <!-- タブバー -->
+        <div class="menu__tabs" role="tablist" aria-label="メニューの種類">
+          <button class="menu__tab is-active" type="button" role="tab" id="tab-drink" aria-controls="panel-drink" aria-selected="true">ドリンク</button>
+          <button class="menu__tab" type="button" role="tab" id="tab-food" aria-controls="panel-food" aria-selected="false" tabindex="-1">フード</button>
+          <button class="menu__tab" type="button" role="tab" id="tab-kids" aria-controls="panel-kids" aria-selected="false" tabindex="-1">キッズメニュー</button>
+        </div>
+
+        <!-- ドリンク -->
+        <div class="menu__panel" role="tabpanel" id="panel-drink" aria-labelledby="tab-drink">
+          <div class="menu__photo">
+            <!-- 【差し替え】ドリンクのメイン写真 -->
+            <img src="images/menu-drink-latte.jpg" alt="アイスカフェラテ">
+          </div>
+          <div class="menu__detail">
+            <!-- 【差し替え】メニュー名・価格 -->
+            <ul class="menu__list">
+              <li class="menu__row"><span class="menu__name">コーヒー<small>ice / hot</small></span><span class="menu__price">¥400</span></li>
+              <li class="menu__row"><span class="menu__name">カフェラテ<small>ice / hot</small></span><span class="menu__price">¥450</span></li>
+              <li class="menu__sub">※コーヒー、カフェラテはデカフェにできます（+¥50）</li>
+              <li class="menu__row"><span class="menu__name">紅茶<small>ice / hot</small></span><span class="menu__price">¥450</span></li>
+              <li class="menu__sub">アールグレイ / ダージリン / ルイボス</li>
+              <li class="menu__row"><span class="menu__name">自家製レモネード</span><span class="menu__price">¥500</span></li>
+              <li class="menu__row"><span class="menu__name">自家製ジンジャーエール</span><span class="menu__price">¥500</span></li>
+              <li class="menu__row"><span class="menu__name">スパークリングウォーター</span><span class="menu__price">¥400</span></li>
+              <li class="menu__row"><span class="menu__name">生絞りオレンジ</span><span class="menu__price">¥500</span></li>
+              <li class="menu__row"><span class="menu__name">生絞りりんご</span><span class="menu__price">¥500</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- フード -->
+        <div class="menu__panel" role="tabpanel" id="panel-food" aria-labelledby="tab-food" hidden>
+          <div class="menu__photo">
+            <!-- 【差し替え】フードのメイン写真 -->
+            <img src="images/menu-food-lunch.jpg" alt="ハンバーグとサラダ、雑穀ごはんの日替わりランチ">
+          </div>
+          <div class="menu__detail">
+            <!-- 【差し替え】メニュー名・価格 -->
+            <ul class="menu__list">
+              <li class="menu__row"><span class="menu__name">日替わりランチ</span><span class="menu__price">¥1,200</span></li>
+              <li class="menu__row"><span class="menu__name">日替わりケーキ</span><span class="menu__price">¥500</span></li>
+              <li class="menu__row"><span class="menu__name">ベーグルサンド</span><span class="menu__price">¥650</span></li>
+              <li class="menu__sub">ハムチーズ / BLT</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- キッズメニュー -->
+        <div class="menu__panel" role="tabpanel" id="panel-kids" aria-labelledby="tab-kids" hidden>
+          <div class="menu__photo">
+            <!-- 【差し替え】キッズメニューのメイン写真 -->
+            <img src="images/menu-kids-lunch.jpg" alt="ごはんと唐揚げ、野菜をのせたキッズランチ">
+          </div>
+          <div class="menu__detail">
+            <!-- 【差し替え】メニュー名・価格 -->
+            <ul class="menu__list">
+              <li class="menu__row"><span class="menu__name">キッズランチ</span><span class="menu__price">¥750</span></li>
+              <li class="menu__row"><span class="menu__name">手づかみおやつ</span><span class="menu__price">¥400</span></li>
+              <li class="menu__row"><span class="menu__name">キッズジュース</span><span class="menu__price">¥300</span></li>
+              <li class="menu__sub">オレンジ / りんご / ぶどう</li>
+              <li class="menu__row"><span class="menu__name">ミルク</span><span class="menu__price">¥300</span></li>
+            </ul>
+            <p class="menu__note">※離乳食のお持ち込みも大丈夫です</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         よくある質問（アコーディオン）
+         ========================================= -->
+    <section class="faq section" id="faq">
+      <div class="container faq__inner">
+        <div class="faq__body">
+          <div class="section-head">
+            <h2 class="section-title">FAQ</h2>
+            <svg class="section-flower js-reveal" viewBox="0 0 200 200" aria-hidden="true">
+              <g class="section-flower__petals">
+                <circle cx="100" cy="54" r="36"/><circle cx="144" cy="86" r="36"/><circle cx="127" cy="138" r="36"/><circle cx="73" cy="138" r="36"/><circle cx="56" cy="86" r="36"/>
+              </g>
+              <circle class="section-flower__center" cx="100" cy="100" r="22"/>
+            </svg>
+          </div>
+
+          <!-- 【差し替え】質問と回答（details をコピーすると項目を増やせます） -->
+          <div class="faq__list">
+            <details class="faq__item">
+              <summary class="faq__q">ベビーカーも入れますか？</summary>
+              <div class="faq__a"><p>はい。ベビーカーのままお入りいただけます。</p></div>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q">キッズスペースはありますか？</summary>
+              <div class="faq__a"><p>店内奥に、靴を脱いで遊べるスペースがあります。</p></div>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q">授乳室やおむつ替えのスペースはありますか？</summary>
+              <div class="faq__a"><p>カーテンで仕切られた授乳スペースと、おむつ交換台があるお手洗いがございます。</p></div>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q">子ども向けのメニューはありますか？</summary>
+              <div class="faq__a"><p>キッズメニューをご用意しております。離乳食の持ち込みも大丈夫です。取り分け用の小皿やスプーンもご用意しております。</p></div>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q">子どもが泣いたり騒いだりしても大丈夫ですか？</summary>
+              <div class="faq__a"><p>もちろん大丈夫です。Café Bloomはお子様をお連れでも気兼ねなくほっと一息つける空間です。</p></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- お花の写真枠のスライドショー（5枚が順番にじわっと切り替わる） -->
+        <div class="faq__photo js-reveal">
+          <!-- 【差し替え】スライドショーの写真5枚 -->
+          <div class="faq__slide"><img src="images/faq-stroller-order.jpg" alt="ベビーカーを押しながらレジで注文するママ"></div>
+          <div class="faq__slide"><img src="images/faq-kids-play.jpg" alt="キッズスペースで遊ぶ子ども"></div>
+          <div class="faq__slide"><img src="images/faq-kids-croissant.jpg" alt="ジュースとクロワッサンを楽しむ子ども"></div>
+          <div class="faq__slide"><img src="images/faq-mothers-children.jpg" alt="子どもと一緒に笑い合うママたち"></div>
+          <div class="faq__slide"><img src="images/faq-baby-banana.jpg" alt="バナナを持って笑う赤ちゃん"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         店舗情報（地図・営業時間）・予約
+         ========================================= -->
+    <section class="info section" id="info">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Informations</h2>
+          <svg class="section-flower js-reveal" viewBox="0 0 200 200" aria-hidden="true">
+            <g class="section-flower__petals">
+              <circle cx="100" cy="54" r="36"/><circle cx="144" cy="86" r="36"/><circle cx="127" cy="138" r="36"/><circle cx="73" cy="138" r="36"/><circle cx="56" cy="86" r="36"/>
+            </g>
+            <circle class="section-flower__center" cx="100" cy="100" r="22"/>
+          </svg>
+        </div>
+
+        <div class="info__inner">
+          <div class="info__map" id="access">
+            <!-- 【差し替え】Googleマップの埋め込みコード（iframe）に差し替えてください。現在は仮の地点です -->
+            <iframe
+              src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%A7%85&output=embed"
+              title="Café Bloomの地図"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+
+          <div class="info__detail">
+            <!-- 【差し替え】住所・店舗情報 -->
+            <p class="info__address">〒000-0000<br>空ノ県 小春野市 陽だまり町1-2-3</p>
+            <dl class="info__list">
+              <div class="info__row"><dt>営業時間</dt><dd>10:00 - 18:00</dd></div>
+              <div class="info__row"><dt>定休日</dt><dd>毎週水曜日</dd></div>
+              <div class="info__row"><dt>駐車場</dt><dd>店舗横に5台</dd></div>
+            </dl>
+
+            <!-- 予約ボタン（電話）　【差し替え】電話番号は href と表示の2か所 -->
+            <div class="reserve" id="reserve">
+              <a href="tel:0123456789" class="reserve__btn">
+                <span class="reserve__label">ご予約はこちら</span>
+                <span class="reserve__tel">0123-456-789</span>
+              </a>
+              <p class="reserve__note">お電話で承ります（10:00 - 18:00）</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================
+       フッター
+       ========================================= -->
+  <footer class="footer">
+    <svg class="footer__flower" viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="10" fill="currentColor"/>
+      <g fill="#fbf7f2">
+        <circle cx="10" cy="5.6" r="2.2"/><circle cx="14.2" cy="8.6" r="2.2"/><circle cx="12.6" cy="13.5" r="2.2"/><circle cx="7.4" cy="13.5" r="2.2"/><circle cx="5.8" cy="8.6" r="2.2"/>
+      </g>
+    </svg>
+    <p class="footer__logo">Café <span>BLOOM</span></p>
+    <ul class="footer__links">
+      <li><a href="#menu" class="footer__link">Menu</a></li>
+      <li><a href="#info" class="footer__link">Informations</a></li>
+    </ul>
+    <p class="footer__copy"><small>&copy; 2026 Café Bloom All Rights Reserved</small></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

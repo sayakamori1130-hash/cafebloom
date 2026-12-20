@@ -1,0 +1,1288 @@
+@charset "UTF-8";
+
+/* =========================================
+   カスタムプロパティ（色・フォント・共通値）
+   ========================================= */
+:root {
+  /* 色 */
+  --color-base: #fbf7f2;        /* ベース */
+  --color-sub: #ead9cc;         /* サブ */
+  --color-accent: #d4918a;      /* アクセント */
+  --color-accent-dark: #c27c75; /* アクセント（ホバー時） */
+  --color-main: #7f9a7a;        /* メイン */
+  --color-text: #5b4a42;        /* 文字 */
+  --color-text-light: #8c7b70;  /* 補足の文字 */
+  --color-line: #e3d6cb;        /* 区切り線 */
+  --color-white: #ffffff;
+
+  /* フォント */
+  --font-en: "Marcellus", serif;
+  --font-jp: "Zen Maru Gothic", sans-serif;
+
+  /* 共通値 */
+  --side-space: 20px;           /* 左右の余白 */
+  --section-space: 100px;       /* セクション間の余白 */
+  --radius: 20px;               /* 写真の角丸 */
+  --ease-bloom: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* お花の写真枠の形（●5つ）。花びらの大きさは 28% を変えると調整できます */
+  --flower-mask:
+    radial-gradient(28% 28% at 50% 28%, #000 98%, transparent 100%),
+    radial-gradient(28% 28% at 70.92% 43.2%, #000 98%, transparent 100%),
+    radial-gradient(28% 28% at 62.93% 67.8%, #000 98%, transparent 100%),
+    radial-gradient(28% 28% at 37.07% 67.8%, #000 98%, transparent 100%),
+    radial-gradient(28% 28% at 29.08% 43.2%, #000 98%, transparent 100%);
+
+  /* アコーディオンの高さアニメーション用（対応ブラウザのみ） */
+  interpolate-size: allow-keywords;
+}
+
+/* =========================================
+   リセット・基本設定
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-base);
+  color: var(--color-text);
+  font-family: var(--font-jp);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* スマホのときだけ改行 */
+.sp-only {
+  display: inline;
+}
+
+/* =========================================
+   共通レイアウト
+   ========================================= */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--side-space);
+}
+
+.section {
+  padding-top: var(--section-space);
+}
+
+/* ページ内リンクで移動したとき、固定ナビに見出しが隠れないようにする */
+[id] {
+  scroll-margin-top: 80px;
+}
+
+/* セクションへ移動したときは、上の余白を飛ばして見出しがナビのすぐ下に来るようにする
+   （70px = 画面の上から見出しまでの距離） */
+.section[id] {
+  scroll-margin-top: calc(70px - var(--section-space));
+}
+
+/* 見出し＋透かしのお花（お花の左25％を文字に重ねる） */
+.section-head {
+  --flower-size: 6rem;
+  position: relative;
+  display: flex;
+  align-items: center; /* 2行の見出しでも、お花が上下の真ん中にくる */
+  min-height: var(--flower-size);
+}
+
+.section-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-en);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* 見出し横のお花（スクロールで花びらがふわっと開く） */
+.section-flower {
+  flex-shrink: 0;
+  width: var(--flower-size);
+  height: var(--flower-size);
+  margin-left: calc(var(--flower-size) * -0.25); /* 左25％を文字に重ねる */
+  pointer-events: none;
+}
+
+.section-flower__petals circle {
+  fill: var(--color-accent);
+  fill-opacity: 0.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform 1s var(--ease-bloom);
+}
+
+.section-flower__center {
+  fill: var(--color-base);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform 0.8s var(--ease-bloom) 0.4s;
+}
+
+.section-flower.is-visible .section-flower__petals circle,
+.section-flower.is-visible .section-flower__center {
+  transform: scale(1);
+}
+
+.section-flower.is-visible .section-flower__petals circle:nth-child(2) { transition-delay: 0.08s; }
+.section-flower.is-visible .section-flower__petals circle:nth-child(3) { transition-delay: 0.16s; }
+.section-flower.is-visible .section-flower__petals circle:nth-child(4) { transition-delay: 0.24s; }
+.section-flower.is-visible .section-flower__petals circle:nth-child(5) { transition-delay: 0.32s; }
+
+/* スクロールでふわっと表示 */
+.js-reveal:not(.section-flower) {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 0.9s ease, translate 0.9s var(--ease-bloom);
+}
+
+.js-reveal.is-visible:not(.section-flower) {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* =========================================
+   スクロールで描かれる曲線
+   ========================================= */
+.main {
+  position: relative;
+}
+
+.scroll-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* 線の色・太さ・濃さはここで調整できます */
+.scroll-line__path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+/* 曲線より文字や写真を手前に表示する */
+.section {
+  position: relative;
+  z-index: 1;
+}
+
+/* 案1以外のときは曲線を表示しない */
+body:not([data-effect="line"]) .scroll-line {
+  display: none;
+}
+
+/* =========================================
+   案2：舞う花びら
+   ========================================= */
+.petals {
+  position: fixed;
+  inset: 0;
+  z-index: 50; /* ナビより後ろ */
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+/* コンセプトを過ぎたら花びらを消す */
+.petals.is-hidden {
+  opacity: 0;
+}
+
+/* 花びら1枚（大きさ・速さ・揺れ幅は script.js で1枚ずつ変える） */
+.petal {
+  position: absolute;
+  top: -40px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 80% 0 80% 0; /* 花びらの形 */
+  background-color: var(--color-accent);
+  opacity: var(--alpha);
+  animation: petal-fall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes petal-fall {
+  0%   { translate: 0 0; rotate: 0deg; }
+  25%  { translate: var(--sway) 25vh; }
+  50%  { translate: 0 50vh; }
+  75%  { translate: calc(var(--sway) * -1) 75vh; }
+  100% { translate: 0 calc(100vh + 80px); rotate: var(--spin); }
+}
+
+/* =========================================
+   案3：背景のお花（位置は固定で、常にゆっくり回る）
+   ========================================= */
+.section {
+  overflow-x: clip; /* 背景のお花で横スクロールが出ないようにする */
+}
+
+.bg-flower {
+  position: absolute;
+  z-index: -1; /* 文字や写真の後ろ */
+  width: var(--size);
+  height: var(--size);
+  pointer-events: none;
+  animation: bg-flower-spin 40s linear infinite; /* 【調整】40s を小さくすると速く回る */
+}
+
+/* 2つおきに逆向きに回す */
+.bg-flower:nth-of-type(even) {
+  animation-direction: reverse;
+}
+
+@keyframes bg-flower-spin {
+  to { rotate: 360deg; }
+}
+
+.bg-flower circle {
+  fill: var(--color-sub);
+  opacity: 0.45;
+}
+
+.bg-flower .bg-flower__center {
+  fill: var(--color-base);
+  opacity: 1;
+}
+
+/* =========================================
+   ファーストビュー
+   ========================================= */
+.hero {
+  position: relative;
+  height: 650px;
+  overflow: hidden;
+  background-color: var(--color-sub);
+  color: var(--color-white);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  scale: 1.06;
+  transition: opacity 1.2s ease, scale 2.4s var(--ease-bloom);
+}
+
+/* 写真の見せる位置（ママと子どもの顔が入るように右寄り・上寄り） */
+.hero__bg img {
+  object-position: 75% 30%;
+}
+
+.hero.is-loaded .hero__bg {
+  opacity: 1;
+  scale: 1;
+}
+
+/* 文字を読みやすくするための薄い影 */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(91, 74, 66, 0.25) 0%,
+    rgba(91, 74, 66, 0.05) 35%,
+    rgba(91, 74, 66, 0.3) 100%
+  );
+  pointer-events: none;
+}
+
+/* 文字の周りにうっすら影を付けて読みやすくする（写真は暗くしない）
+   濃さは 0.5 / 0.3 の数値、ぼかしは 12px / 4px で調整できます */
+.hero__copy {
+  text-shadow:
+    0 0 12px rgba(91, 74, 66, 0.5),
+    0 1px 4px rgba(91, 74, 66, 0.3);
+}
+
+/* ナビゲーション（常に画面上部に固定） */
+.hero__nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 18px var(--side-space);
+  opacity: 0;
+  transition: opacity 0.6s ease 1.2s, background-color 0.4s ease, color 0.4s ease, padding 0.4s ease;
+}
+
+.hero.is-loaded .hero__nav {
+  opacity: 1;
+}
+
+/* ファーストビューを過ぎたら背景色を付けて読みやすくする */
+.hero__nav.is-scrolled {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background-color: rgba(251, 247, 242, 0.92);
+  color: var(--color-text);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.hero__nav-group {
+  display: flex;
+  justify-content: flex-end; /* 右寄せ */
+  gap: 20px;
+}
+
+.hero__nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 6px 0 2px; /* タップしやすいように上下に余白 */
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+}
+
+.hero__nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-bloom);
+}
+
+.hero__nav-link:hover::after,
+.hero__nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ロゴ・キャッチコピー */
+.hero__copy {
+  position: absolute;
+  bottom: 110px; /* 下の影が濃い位置に文字を置いて読みやすくする */
+  left: var(--side-space);
+  right: var(--side-space);
+  z-index: 2;
+}
+
+.hero__logo {
+  font-family: var(--font-en);
+  font-size: 1.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.4s;
+}
+
+.hero__title {
+  font-weight: 400;
+}
+
+.hero__title-en {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-en);
+  font-size: 2.875rem;
+  line-height: 1.1;
+  letter-spacing: 0;
+  opacity: 0;
+  translate: 0 20px;
+  filter: blur(6px);
+  transition: opacity 1s ease 0.6s, translate 1.2s var(--ease-bloom) 0.6s, filter 1s ease 0.6s;
+}
+
+.hero__title-jp {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-jp);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+  opacity: 0;
+  transition: opacity 1s ease 1s;
+}
+
+.hero.is-loaded .hero__logo,
+.hero.is-loaded .hero__title-jp {
+  opacity: 1;
+}
+
+.hero.is-loaded .hero__title-en {
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0);
+}
+
+/* 左右の小さなお花 */
+.hero__stamp {
+  position: absolute;
+  bottom: 76px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  color: var(--color-accent);
+  opacity: 0;
+  scale: 0;
+  transition: opacity 0.6s ease, scale 0.8s var(--ease-bloom);
+}
+
+.hero__stamp--left {
+  left: 18px;
+  transition-delay: 1.3s;
+}
+
+.hero__stamp--right {
+  right: 18px;
+  transition-delay: 1.45s;
+}
+
+.hero.is-loaded .hero__stamp {
+  opacity: 1;
+  scale: 1;
+}
+
+/* スクロール誘導 */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  translate: -50% 0;
+  opacity: 0;
+  transition: opacity 0.6s ease 1.6s;
+}
+
+.hero.is-loaded .hero__scroll {
+  opacity: 1;
+}
+
+.hero__scroll-en {
+  font-family: var(--font-en);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+}
+
+.hero__scroll-line {
+  position: relative;
+  width: 1px;
+  height: 48px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.hero__scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-white);
+  animation: scroll-line 2s ease-in-out infinite;
+}
+
+@keyframes scroll-line {
+  0%   { translate: 0 -100%; }
+  60%  { translate: 0 0; }
+  100% { translate: 0 100%; }
+}
+
+/* =========================================
+   コンセプト・お店の特長
+   ========================================= */
+.feature {
+  overflow-x: clip; /* 回転する写真枠で横スクロールが出ないようにする */
+}
+
+.feature__title {
+  position: relative;
+  z-index: 1;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+}
+
+.feature__text {
+  margin-top: 20px;
+  font-size: 0.75rem;
+  line-height: 2.3;
+  letter-spacing: 0.08em;
+}
+
+.feature__list {
+  display: flex;
+  flex-direction: column;
+  gap: 72px; /* 特長と特長の間はしっかり空ける */
+  margin-top: 56px;
+}
+
+/* スマホ：写真は左右いっぱいに大きく */
+.feature__photo {
+  margin: 0 calc(var(--side-space) * -1);
+}
+
+/* 説明は写真のすぐ下に（近接でグループ化） */
+.feature__body {
+  margin-top: 20px;
+}
+
+.feature__name {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+
+.feature__desc {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+
+/* スクロールで写真がふわっと咲くように表示 */
+.feature__photo.js-reveal {
+  translate: 0 0;
+  scale: 0.8;
+  transition: opacity 1s ease, scale 1.4s var(--ease-bloom);
+}
+
+.feature__photo.js-reveal.is-visible {
+  scale: 1;
+}
+
+/* 説明は写真のあとから、ふわっと表示 */
+.feature__body.js-reveal {
+  translate: 0 0;
+  filter: blur(4px);
+  transition: opacity 1s ease 0.3s, filter 1s ease 0.3s;
+}
+
+.feature__body.js-reveal.is-visible {
+  filter: blur(0);
+}
+
+/* ●5つを組み合わせたお花の写真枠（枠がゆっくり回転） */
+.flower-photo {
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-sub);
+  -webkit-mask-image: var(--flower-mask);
+  mask-image: var(--flower-mask);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: flower-spin 60s linear infinite;
+}
+
+/* 写真は逆回転させて、枠だけが回って見えるようにする */
+.flower-photo img {
+  animation: flower-spin 60s linear infinite reverse;
+}
+
+/* 2つ目のお花は逆向きに回す */
+.flower-photo--reverse {
+  animation-direction: reverse;
+}
+
+.flower-photo--reverse img {
+  animation-direction: normal;
+}
+
+@keyframes flower-spin {
+  to { rotate: 360deg; }
+}
+
+/* =========================================
+   メニュー
+   ========================================= */
+.menu__tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.menu__tabs {
+  align-items: baseline;
+}
+
+/* 選択していないタブ：小さめ・メインカラー */
+.menu__tab {
+  position: relative;
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--color-main);
+  transition: color 0.3s ease, font-size 0.3s ease;
+}
+
+/* 選択中のタブの下線 */
+.menu__tab::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease-bloom);
+}
+
+.menu__tab:hover {
+  color: var(--color-text);
+}
+
+/* 選択中のタブ：大きめ・文字色 */
+.menu__tab.is-active {
+  font-size: 0.9375rem;
+  color: var(--color-text);
+}
+
+.menu__tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.menu__tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.menu__panel {
+  margin-top: 32px;
+  animation: panel-in 0.9s ease;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.menu__photo {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--color-sub);
+}
+
+.menu__detail {
+  margin-top: 32px;
+}
+
+
+.menu__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--color-line);
+}
+
+.menu__name small {
+  margin-left: 8px;
+  font-family: var(--font-en);
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+.menu__price {
+  flex-shrink: 0;
+  font-size: 0.9375rem;
+  letter-spacing: 0.05em;
+}
+
+.menu__sub {
+  padding: 6px 0 12px;
+  border-bottom: 1px dashed var(--color-line);
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+.menu__note {
+  margin-top: 16px;
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+/* =========================================
+   よくある質問（アコーディオン）
+   ========================================= */
+.faq__list {
+  margin-top: 16px;
+  border-top: 1px solid var(--color-line);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* 開閉時に高さをなめらかに変える（対応ブラウザのみ） */
+.faq__item::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.4s var(--ease-bloom), content-visibility 0.4s allow-discrete;
+}
+
+.faq__item[open]::details-content {
+  height: auto;
+}
+
+.faq__q {
+  position: relative;
+  display: block;
+  padding: 18px 40px 18px 32px;
+  font-weight: 500;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__q::-webkit-details-marker {
+  display: none;
+}
+
+/* 「Q」マーク */
+.faq__q::before {
+  content: "Q";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  font-family: var(--font-en);
+  font-size: 1.125rem;
+  color: var(--color-accent);
+}
+
+/* 開閉アイコン（＋） */
+.faq__q::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  translate: 0 -50%;
+  background:
+    linear-gradient(var(--color-main), var(--color-main)) center / 100% 1.5px no-repeat,
+    linear-gradient(var(--color-main), var(--color-main)) center / 1.5px 100% no-repeat;
+  transition: rotate 0.4s var(--ease-bloom);
+}
+
+.faq__item[open] .faq__q::after {
+  rotate: 135deg;
+}
+
+.faq__q:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.faq__a {
+  position: relative;
+  padding: 0 8px 20px 32px;
+  line-height: 1.8;
+}
+
+/* 「A」マーク */
+.faq__a::before {
+  content: "A";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  font-family: var(--font-en);
+  font-size: 1.125rem;
+  color: var(--color-main);
+}
+
+.faq__photo {
+  position: relative;
+  width: 88%;
+  margin: 56px auto 0;
+  aspect-ratio: 1 / 1;
+}
+
+/* お花の写真枠のスライドショー
+   1枚あたり4秒（全体20秒）。秒数を変えるときは animation の 20s と delay をそろえて変更 */
+.faq__slide {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-sub);
+  -webkit-mask-image: var(--flower-mask);
+  mask-image: var(--flower-mask);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  opacity: 0;
+  animation: faq-slide 20s ease-in-out infinite both;
+}
+
+.faq__slide:nth-child(1) { opacity: 1; animation-delay: 0s; }
+.faq__slide:nth-child(2) { animation-delay: 4s; }
+.faq__slide:nth-child(3) { animation-delay: 8s; }
+.faq__slide:nth-child(4) { animation-delay: 12s; }
+.faq__slide:nth-child(5) { animation-delay: 16s; }
+
+/* じわっと現れて拡大 → 写真枠ごと拡大しながら消える */
+@keyframes faq-slide {
+  0%   { opacity: 0; scale: 0.88; }
+  5%   { opacity: 1; scale: 0.96; }
+  15%  { opacity: 1; scale: 1; }
+  20%  { opacity: 0; scale: 1.1; }
+  100% { opacity: 0; scale: 1.1; }
+}
+
+/* =========================================
+   店舗情報・予約
+   ========================================= */
+.info__inner {
+  margin-top: 24px;
+}
+
+.info__map {
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--color-sub);
+}
+
+.info__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.info__detail {
+  margin-top: 32px;
+}
+
+.info__address {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.info__list {
+  margin-top: 20px;
+}
+
+.info__row {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.info__row dt {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* 予約ボタン */
+.reserve {
+  margin-top: 48px;
+  text-align: center;
+}
+
+.reserve__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 22rem;
+  margin: 0 auto;
+  padding: 18px 24px;
+  border-radius: 16px;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  transition: background-color 0.3s ease, translate 0.3s var(--ease-bloom);
+}
+
+.reserve__btn:hover {
+  background-color: var(--color-accent-dark);
+  translate: 0 -2px;
+}
+
+.reserve__btn:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.reserve__label {
+  font-size: 1.375rem;
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+}
+
+.reserve__tel {
+  margin-top: 2px;
+  font-size: 1.125rem;
+  letter-spacing: 0.1em;
+}
+
+.reserve__note {
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+/* =========================================
+   フッター
+   ========================================= */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 140px var(--side-space) 32px;
+  text-align: center;
+}
+
+.footer__flower {
+  width: 20px;
+  height: 20px;
+  color: var(--color-accent);
+}
+
+.footer__logo {
+  margin-top: 32px;
+  font-family: var(--font-en);
+  font-size: 1.8125rem;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+
+.footer__logo span {
+  color: var(--color-accent);
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.footer__link {
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--color-text-light);
+  font-size: 1rem;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.footer__link:hover,
+.footer__link:focus-visible {
+  color: var(--color-accent-dark);
+  border-color: var(--color-accent);
+}
+
+.footer__copy {
+  margin-top: 40px;
+  font-size: 0.75rem;
+}
+
+.footer__copy small {
+  font-size: inherit;
+}
+
+/* =========================================
+   PC（768px以上）
+   ========================================= */
+@media (min-width: 768px) {
+  :root {
+    --side-space: 40px;
+    --section-space: 160px;
+    --radius: 24px;
+  }
+
+  body {
+    font-size: 1rem;
+  }
+
+  .sp-only {
+    display: none;
+  }
+
+  .section-title {
+    font-size: 2.75rem;
+  }
+
+  .section-title {
+    letter-spacing: 0.08em;
+  }
+
+  .section-head {
+    --flower-size: 8rem;
+  }
+
+  /* ファーストビュー */
+  .hero {
+    height: min(100svh, 860px);
+    min-height: 640px;
+  }
+
+  .hero__nav {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  .hero__nav-group {
+    gap: 32px;
+  }
+
+  .hero__nav-link {
+    font-size: 0.875rem;
+  }
+
+  .hero__copy {
+    top: auto;
+    bottom: 150px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .hero__logo {
+    font-size: 2.625rem;
+  }
+
+  .hero__title-en {
+    font-size: clamp(3.5rem, 6.5vw, 6rem);
+  }
+
+  .hero__title-jp {
+    margin-top: 24px;
+    font-size: 1.5rem;
+  }
+
+  .hero__stamp {
+    bottom: 60px;
+  }
+
+  .hero__stamp--left {
+    left: 40px;
+  }
+
+  .hero__stamp--right {
+    right: 40px;
+  }
+
+  /* コンセプト・特長：文章は左、お花は横に3つ */
+  .feature__title {
+    font-size: 2rem;
+  }
+
+  .feature__text {
+    margin-top: 32px;
+    font-size: 0.9375rem;
+  }
+
+  /* 特長：写真を大きく、横に説明（3つ目は写真が右） */
+  .feature .container {
+    max-width: 1280px;
+  }
+
+  .feature__list {
+    gap: 120px;
+    margin-top: 100px;
+  }
+
+  .feature__item {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .feature__item--reverse {
+    grid-template-columns: 1fr 1.3fr;
+  }
+
+  .feature__item--reverse .feature__photo {
+    order: 2;
+  }
+
+  .feature__photo {
+    margin: 0;
+  }
+
+  .feature__body {
+    margin-top: 0;
+  }
+
+  .feature__name {
+    font-size: 1.5rem;
+  }
+
+  .feature__desc {
+    margin-top: 12px;
+    font-size: 1rem;
+    line-height: 2;
+  }
+
+  /* メニュー：写真左・メニュー詳細右 */
+  .menu__tabs {
+    justify-content: flex-start;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .menu__tab {
+    font-size: 1rem;
+  }
+
+  .menu__panel:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+    margin-top: 48px;
+  }
+
+  .menu__detail {
+    margin-top: 0;
+  }
+
+
+  .menu__name small {
+    font-size: 0.8125rem;
+  }
+
+  .menu__price {
+    font-size: 1.0625rem;
+  }
+
+  .menu__sub,
+  .menu__note {
+    font-size: 0.875rem;
+  }
+
+  /* よくある質問：質問左・写真右 */
+  .faq__inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .faq__photo {
+    position: sticky;
+    top: 100px;
+    width: 100%;
+    margin-top: 8rem;
+  }
+
+  /* 店舗情報：地図左・情報右 */
+  .info__inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 64px;
+    align-items: center;
+    margin-top: 32px;
+  }
+
+  .info__map {
+    aspect-ratio: 4 / 3;
+  }
+
+  .info__detail {
+    margin-top: 0;
+  }
+
+  .info__address {
+    font-size: 1.125rem;
+  }
+
+  .reserve {
+    margin-top: 40px;
+  }
+
+  .reserve__btn {
+    max-width: none;
+  }
+
+  .reserve__label {
+    font-size: 1.5rem;
+  }
+
+  .reserve__tel {
+    font-size: 1.25rem;
+  }
+
+  .footer {
+    padding-top: 180px;
+  }
+}
+
+/* =========================================
+   動きを減らす設定にしている人への配慮
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
