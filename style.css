@@ -704,7 +704,27 @@ body:not([data-effect="line"]) .scroll-line {
 
 .menu__panel {
   margin-top: 32px;
-  animation: panel-in 0.9s ease;
+}
+
+/* タブを切り替えたとき：写真はゆっくりふわっと、メニュー詳細は少し遅れて表示
+   【調整】1.8s（写真）・1.2s（メニュー詳細）を大きくすると、よりゆっくりになる */
+.menu__photo img {
+  animation: menu-photo-in 1.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.menu__detail {
+  animation: panel-in 1.2s ease 0.2s both;
+}
+
+@keyframes menu-photo-in {
+  from {
+    opacity: 0;
+    scale: 1.04;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
 }
 
 @keyframes panel-in {
